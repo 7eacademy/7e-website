@@ -639,3 +639,25 @@ select.in{appearance:none;-webkit-appearance:none;cursor:pointer;background:#fff
  .course-grid .course .price{font-size:18px}.course-grid .course .price.txt{font-size:14px}
 }
 .course-grid .course .price.txt{font-size:13.5px;line-height:1.5}
+/* 啟悠案例：直式改 9:16（短影音比例） */
+.works-tall .work{aspect-ratio:9/16}
+/* 方案卡片的編號標籤 */
+.plan-no{align-self:flex-start;display:inline-flex;padding:3px 12px;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--en);font-size:12.5px;letter-spacing:.08em;margin-bottom:10px}
+/* 企業內訓：講師團（內核講師／外聘講師） */
+.lec-h{font-family:var(--serif);font-size:22px;margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.lec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.lec-ext .lec-soon{display:flex;align-items:center;justify-content:center;min-height:180px;border:1px dashed var(--gold);background:transparent;box-shadow:none}
+.lec-soon .soon-in{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:20px;color:var(--dgold)}
+.lec-soon .soon-in b{font-weight:500;font-size:16px}.lec-soon .soon-in span{font-size:13px;color:var(--muted,#7a7a7a)}
+/* 品牌公關經理人 */
+.pr-stage{padding:clamp(22px,2.4vw,30px);border:1px solid rgba(217,183,122,.28);border-radius:var(--r);height:100%;color:#fff}
+.pr-stage .pr-no{font-family:var(--en);font-size:34px;color:var(--champ);line-height:1}
+.pr-stage h3{font-family:var(--serif);font-size:22px;margin:14px 0 2px;color:#fff}
+.pr-stage .en{font-family:var(--en);font-size:13px;letter-spacing:.06em;color:var(--champ)}
+.pr-stage p{color:#E8DCC4;font-size:15px;line-height:1.8;margin:12px 0 14px}
+.pr-stage .checks li{color:#fff}
+.center-tags{justify-content:center;gap:10px}
+.center-tags .tag{font-size:15px;min-height:38px;padding:6px 18px;background:#fff;border:1px solid var(--line)}
+.pr-plans .plan{border-top:3px solid var(--gold)}
+.pr-case{max-width:880px;margin:0 auto;grid-template-columns:1fr!important}
+.lec-h.mt-l{margin-top:clamp(36px,4vw,52px)}

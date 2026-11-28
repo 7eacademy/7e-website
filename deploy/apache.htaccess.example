@@ -1,0 +1,29 @@
+# 7E 官網 Apache 設定範例：放在 dist/ 根目錄並命名為 .htaccess（需啟用 mod_rewrite）
+RewriteEngine On
+ErrorDocument 404 /404.html
+
+# 舊網址轉址（對應 dist/_redirects）
+RewriteRule ^m/menu\.html$ /index.html [R=301,L]
+RewriteRule ^m/$ / [R=301,L]
+RewriteRule ^m/(.*)$ /$1 [R=301,L]
+RewriteRule ^consultant\-joey\.html$ /consultants.html [R=301,L]
+RewriteRule ^article\-2026\-10\-20\-02\.html$ /education-roots-marketing-branches-7e-brand-philosophy [R=301,L]
+RewriteRule ^article\-2026\-10\-20\-02$ /education-roots-marketing-branches-7e-brand-philosophy [R=301,L]
+RewriteRule ^article\-2026\-10\-12\-01\.html$ /business-brand-7e-seven-stages-roadmap [R=301,L]
+RewriteRule ^article\-2026\-10\-12\-01$ /business-brand-7e-seven-stages-roadmap [R=301,L]
+RewriteRule ^article\-2026\-10\-05\-03\.html$ /personal-branding-founder-interview-huang-kai-ling [R=301,L]
+RewriteRule ^article\-2026\-10\-05\-03$ /personal-branding-founder-interview-huang-kai-ling [R=301,L]
+RewriteRule ^article\-2026\-09\-18\-05\.html$ /7e-business-academy-seven-core-values [R=301,L]
+RewriteRule ^article\-2026\-09\-18\-05$ /7e-business-academy-seven-core-values [R=301,L]
+RewriteRule ^article\-2026\-09\-09\-06\.html$ /networking-resource-integration-chamber-media-partners [R=301,L]
+RewriteRule ^article\-2026\-09\-09\-06$ /networking-resource-integration-chamber-media-partners [R=301,L]
+
+# /about.html → /about
+RewriteCond %{THE_REQUEST} \s/([^.?\s]+)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+
+# /about → about.html（/member 是 LINE 登入回呼網址，一定要能開）
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]

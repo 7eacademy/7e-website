@@ -1,0 +1,37 @@
+# 7E 官網 nginx 設定範例（請依主機調整 server_name、root、SSL）
+server {
+  listen 80;
+  server_name example.com www.example.com;
+  root /var/www/7e-website/dist;
+  index index.html;
+  charset utf-8;
+
+  # 舊網址轉址（對應 dist/_redirects；新增文章轉址時請一併更新）
+  location = /m/menu.html { return 301 /index.html; }
+  location = /m/ { return 301 /; }
+  location ^~ /m/ { rewrite ^/m/(.*)$ /$1 permanent; }
+  location = /consultant-joey.html { return 301 /consultants.html; }
+  location = /article-2026-10-20-02.html { return 301 /education-roots-marketing-branches-7e-brand-philosophy; }
+  location = /article-2026-10-20-02 { return 301 /education-roots-marketing-branches-7e-brand-philosophy; }
+  location = /article-2026-10-12-01.html { return 301 /business-brand-7e-seven-stages-roadmap; }
+  location = /article-2026-10-12-01 { return 301 /business-brand-7e-seven-stages-roadmap; }
+  location = /article-2026-10-05-03.html { return 301 /personal-branding-founder-interview-huang-kai-ling; }
+  location = /article-2026-10-05-03 { return 301 /personal-branding-founder-interview-huang-kai-ling; }
+  location = /article-2026-09-18-05.html { return 301 /7e-business-academy-seven-core-values; }
+  location = /article-2026-09-18-05 { return 301 /7e-business-academy-seven-core-values; }
+  location = /article-2026-09-09-06.html { return 301 /networking-resource-integration-chamber-media-partners; }
+  location = /article-2026-09-09-06 { return 301 /networking-resource-integration-chamber-media-partners; }
+
+  # /about.html → /about（301）
+  if ($request_uri ~ ^/(.+)\.html$) { return 301 /$1; }
+
+  # /about → about.html（網址不帶 .html）；/member 是 LINE 登入回呼網址，一定要能開
+  location / {
+    try_files $uri $uri.html $uri/ =404;
+  }
+
+  error_page 404 /404.html;
+
+  # 靜態檔快取
+  location ~* \.(css|js|jpg|jpeg|png|webp|svg|woff2?)$ { expires 30d; add_header Cache-Control "public"; }
+}

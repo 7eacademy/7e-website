@@ -4,9 +4,10 @@ import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [('common','選單・頁尾・預約區・最下方 CTA'),('home','首頁｜頁面文字與圖片'),('about','關於7E｜頁面文字與圖片'),('consultants','顧問團隊｜列表頁文字'),
  ('eling','黃凱鈴｜完整介紹頁'),('vessi','林彥廷｜完整介紹頁'),('su','蘇琮瑜｜完整介紹頁'),
- ('marketing','品牌行銷服務｜頁面文字與圖片'),('training','企業內訓｜頁面文字與圖片'),('courses','商業教育課程｜頁面文字與圖片'),
+ ('marketing','品牌行銷服務｜頁面文字與圖片'),('training','企業內訓｜頁面文字與圖片'),('courses','商業教育課程｜頁面文字與圖片'),('pr-manager','品牌公關經理人｜頁面文字'),
  ('articles','最新文章｜列表頁文字'),('news','最新消息｜列表頁文字'),('recaps','課程回顧｜列表頁文字'),('contact','聯絡我們｜頁面文字'),('member','加入會員｜頁面文字'),('privacy','隱私權政策｜條文')]
 L = {
+ 'stages':'三階段服務','core_title':'內核講師標題','external_title':'外聘講師標題','external':'外聘講師（可新增）','how':'經理人怎麼進駐','case':'合作案例',
  'banner':'頁面上方大標區','word':'背景大字（英文）','eyebrow':'小標（英文）','title':'標題','title_1':'標題第一行','title_2':'標題第二行','text':'內文','text_1':'內文（第一段）','text_2':'內文（第二段）','lead':'說明文字','note':'備註文字','intro':'介紹',
  'button':'按鈕文字','button_1':'按鈕 1 文字','button_2':'按鈕 2 文字','image':'圖片','image_1':'圖片 1','image_2':'圖片 2','photo':'照片','photos':'照片（可多張）','cover':'封面圖','avatar':'頭像','logo':'Logo','logo_text':'沒有 Logo 時顯示的文字',
  'items':'項目','cards':'卡片','link':'連結（頁面或網址）','label':'標籤','name':'名稱','role':'職稱','sub':'副標','quote':'金句','quote_by':'金句署名','quote_1':'金句第一行','quote_2':'金句第二行','quote_note':'金句補充','quote_en':'金句英文',
@@ -18,7 +19,7 @@ L = {
  'interview':'媒體訪談','subtitle':'副標題','youtube_url':'YouTube 影片網址','advisory':'顧問服務項目','courses':'課程區','duration':'時數','outline':'大綱','extra_title':'補充區塊標題','extra_text':'補充區塊內文','plans':'方案','results':'實績','resume':'學經歷表','col_1':'表格第 1 欄標題','col_2':'表格第 2 欄標題','rows':'表格列',
  'v':'內容','certs':'專業認證','gallery':'照片牆','caption':'圖說','industries':'適用產業','scope':'服務範疇','highlight_title':'重點框標題','highlight_text':'重點框內文','groups':'分組','talks':'講座與課程',
  'overview':'服務總覽','help_title':'提示卡標題','help_text':'提示卡內文','help_button':'提示卡按鈕','nav':'跳轉標籤文字','card_title':'總覽卡標題（不填用標題）','card_who':'總覽卡負責人','card_summary':'總覽卡摘要','owner_name':'負責夥伴','owner_role':'負責夥伴職稱','slogan':'標語',
- 'items_title':'項目標題','lessons_title':'課程區標題','lessons_note':'課程區備註','lessons':'課程','plans_title':'方案標題','period':'期間','cases_label':'案例標籤','works':'代表作品','works_title':'案例區標題','works_wide':'橫式案例（2 格，放橫的照片）','works_tall':'直式案例（4 格，放直的照片）','highlights':'重點','tags_title':'標籤標題','bio':'介紹','website_title':'官網建置標題','website_text':'官網建置說明',
+ 'items_title':'項目標題','lessons_title':'課程區標題','lessons_note':'課程區備註','lessons':'課程','plans_title':'方案標題','period':'期間','cases_label':'案例標籤','works':'代表作品','works_title':'案例區標題','works_wide':'橫式案例（2 格，放橫的照片）','works_tall':'直式案例（4 格，放直的照片 9:16）','highlights':'重點','tags_title':'標籤標題','bio':'介紹','website_title':'官網建置標題','website_text':'官網建置說明',
  'steps_title':'步驟標題','advantages_title':'優勢標題','advantages':'優勢','table_title':'表格標題','table_cols':'表格欄位標題','table_rows':'表格列','cells':'各欄內容','promises_title':'承諾標題','promises':'承諾','results_eyebrow':'成效小標','projects':'代表專案',
  'startup':'01 創業輔導','brand':'02 品牌行銷顧問','video':'03 影音製作','ai':'04 AI 智能體','seo':'05 SEO & AEO','pos':'06 網站 & POS 系統','ads':'07 廣告投放',
  'strong':'粗體標語','approach':'內訓方式','beasts':'職能五獸','fit_label':'「適合」標題','fit':'適合對象','gain_label':'「可以得到」標題','gain':'可以得到','programs':'四大課程主軸','bullets':'重點','lecturer':'講師','lecturers':'講師陣容','focus':'照片對焦位置（例：center 15%）',
@@ -30,8 +31,11 @@ IMG = re.compile(r'(image|image_\d|photo|logo|avatar|cover)$')
 LONG = {'text','text_1','text_2','lead','intro','desc','note','quote_note','bio','note_1','note_2','extra_text','highlight_text','website_text','projects','closing','v','result','general','ours','help_text','lessons_note'}
 def lab(k): return L.get(k, k)
 def q(s): return json.dumps(s, ensure_ascii=False)
+# 空清單也要知道有哪些欄位（例如還沒新增任何外聘講師）
+EMPTY_LIST_SHAPE = {'external': [{'name': '', 'role': '', 'text': '', 'photo': '', 'focus': ''}]}
 def field(k, v, ind):
     sp = ' ' * ind; out = []
+    if isinstance(v, list) and not v and k in EMPTY_LIST_SHAPE: v = EMPTY_LIST_SHAPE[k]
     if isinstance(v, dict):
         out.append(f'{sp}- name: {q(k)}\n{sp}  label: {q(lab(k))}\n{sp}  type: object\n{sp}  fields:')
         for kk, vv in v.items(): out += field(kk, vv, ind + 4)
@@ -93,6 +97,7 @@ LAYOUT = [
  ('marketing', '💼 品牌行銷服務', ['page-marketing']),
  ('training', '🏢 企業內訓', ['page-training', 'plans', 'faq-training']),
  ('edu', '🎓 商業教育課程', ['courses', 'page-courses', 'faq-courses', 'recaps', 'page-recaps']),
+ ('pr', '🤝 品牌公關經理人', ['page-pr-manager']),
  ('contact', '✉️ 聯絡我們', ['page-contact', 'forms']),
  ('member', '⭐ 加入會員', ['page-member']),
  ('site', '⚙️ 網站設定', ['settings', 'page-privacy']),

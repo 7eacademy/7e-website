@@ -87,7 +87,7 @@ const THUMBS = [];
 const THUMB_SEEN = new Set();
 const thumbOf = (src, w) => { const h = crypto.createHash('sha1').update(src + w).digest('hex').slice(0, 12); const out = `media/_t/${h}-${w}.jpg`; if (!THUMB_SEEN.has(out)) { THUMB_SEEN.add(out); THUMBS.push({ src, out, w }); } return out; };
 // 文章：SEO 設定（標題、描述、網址 slug、關鍵字、封面 alt）、文末 FAQ、延伸閱讀、行動呼籲
-const RESERVED = ['index', 'about', 'consultants', 'consultant-eling', 'consultant-vessi', 'consultant-su', 'articles', 'news', 'marketing', 'training', 'courses', 'contact', 'recaps', 'member', 'privacy', '404'];
+const RESERVED = ['index', 'about', 'consultants', 'consultant-eling', 'consultant-vessi', 'consultant-su', 'articles', 'news', 'marketing', 'training', 'courses', 'contact', 'recaps', 'member', 'privacy', 'pr-manager', '404'];
 const cleanSlug = (v) => String(v || '').trim().toLowerCase().replace(/\.html$/, '').replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
 const articlesRaw = collection('content/articles').filter((a) => on(a.published)).map((a) => {
   const date = toDate(a.date), seo = a.seo || {};
@@ -201,7 +201,7 @@ const PAGES = [
   ['consultant-eling', '黃凱鈴｜顧問團隊', 'consultants', 'eling'], ['consultant-vessi', '林彥廷｜顧問團隊', 'consultants', 'vessi'], ['consultant-su', '蘇琮瑜｜顧問團隊', 'consultants', 'su'],
   ['articles', '最新文章', 'articles'], ['news', '最新消息', 'news'],
   ['marketing', '品牌行銷服務', 'marketing'], ['training', '企業內訓', 'training', 'training'], ['courses', '商業教育課程', 'courses'],
-  ['contact', '聯絡我們', 'contact', 'contact'], ['recaps', '課程回顧', 'courses'], ['member', '加入會員', 'member'], ['privacy', '隱私權政策', 'privacy'],
+  ['pr-manager', '品牌公關經理人派任', 'pr-manager'], ['contact', '聯絡我們', 'contact', 'contact'], ['recaps', '課程回顧', 'courses'], ['member', '加入會員', 'member'], ['privacy', '隱私權政策', 'privacy'],
 ];
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });

@@ -11,6 +11,12 @@
  </div>{{/p.scope}}
 </div></section>
 
+{{#p.plans}}<section class="sec bg-pearl"><div class="wrap">
+ <div class="head center">{{> shead}}</div>
+ <div class="g g-4">{{#items}}<div class="plan"><span class="plan-no">{{label}}</span><h3 class="h3">{{title}}</h3><p class="note">{{period}}</p><ul class="checks mt-s">{{#bullets}}<li>{{.}}</li>{{/bullets}}</ul></div>{{/items}}</div>
+ {{#note}}<p class="note mt">{{note}}</p>{{/note}}
+</div></section>{{/p.plans}}
+
 {{#p.resume}}<section class="sec bg-ivory"><div class="wrap">
  <div class="head"><div class="eyebrow">{{eyebrow}}</div><h2 class="title">{{title}}</h2><div class="rule"><i></i><b></b><i></i></div></div>
  <table class="res-table"><thead><tr><th>{{col_1}}</th><th>{{col_2}}</th></tr></thead><tbody>{{#rows}}<tr><td>{{k}}</td><td>{{v}}</td></tr>{{/rows}}</tbody></table>

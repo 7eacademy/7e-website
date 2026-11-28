@@ -1,0 +1,45 @@
+{{> head}}{{> header}}
+{{> banner}}
+
+{{#p.why}}<section class="sec"><div class="wrap">
+ <div class="head center">{{> shead}}</div>
+ <div class="g g-3">{{#cards}}<div class="card card-pad"><div class="cat">{{_n}}</div><h3 class="h3">{{title}}</h3><p class="ex">{{text}}</p></div>{{/cards}}</div>
+</div></section>{{/p.why}}
+
+{{#p.scope}}<section class="sec bg-navy"><div class="wrap">
+ <div class="head center">{{> shead}}</div>
+ <div class="g g-3 pr-stages">{{#stages}}<div class="pr-stage"><div class="pr-no">{{no}}</div><h3>{{title}}</h3><div class="en">{{en}}</div><p>{{text}}</p><ul class="checks">{{#bullets}}<li>{{.}}</li>{{/bullets}}</ul></div>{{/stages}}</div>
+</div></section>{{/p.scope}}
+
+{{#p.how}}<section class="sec"><div class="wrap">
+ <div class="head center">{{> shead}}</div>
+ <div class="g g-4">{{#items}}<div class="hl"><b>{{title}}</b><p>{{text}}</p></div>{{/items}}</div>
+ {{#note}}<p class="note mt center">{{note}}</p>{{/note}}
+</div></section>{{/p.how}}
+
+{{#p.plans}}<section class="sec bg-ivory"><div class="wrap">
+ <div class="head center">{{> shead}}</div>
+ <div class="g g-2 pr-plans">{{#items}}<div class="plan"><span class="plan-no">{{label}}</span><h3 class="h3">{{title}}</h3><p class="ex">{{text}}</p><ul class="checks mt-s">{{#bullets}}<li>{{.}}</li>{{/bullets}}</ul></div>{{/items}}</div>
+ {{#note}}<p class="note mt center">{{note}}</p>{{/note}}
+</div></section>{{/p.plans}}
+
+{{#p.steps}}<section class="sec"><div class="wrap">
+ <div class="head center">{{> shead}}</div>
+ <div class="steps">{{#items}}<div class="step"><span class="n">{{_i1}}</span><b>{{title}}</b><p>{{text}}</p></div>{{/items}}</div>
+</div></section>{{/p.steps}}
+
+{{#p.fit}}<section class="sec bg-pearl"><div class="wrap">
+ <div class="head center">{{> shead}}</div>
+ <div class="tags center-tags">{{#tags}}<span class="tag">{{.}}</span>{{/tags}}</div>
+</div></section>{{/p.fit}}
+
+{{#p.case}}<section class="sec"><div class="wrap">
+ <div class="head center">{{> shead}}</div>
+ <div class="g g-2 pr-case">{{#items}}<div class="case"><span class="cat">{{p.case.label}}</span><h4>{{title}}</h4><p>{{text}}</p></div>{{/items}}</div>
+</div></section>{{/p.case}}
+
+{{#p.closing}}<section class="sec cta"><div class="ring"></div><div class="wrap cta-in">
+ <div><div class="eyebrow">{{eyebrow}}</div><h2>{{title}}</h2><p class="lead">{{lead}}</p></div>
+ <div class="btns stack-m"><a class="btn btn-navy" href="{{settings.line_url}}" target="_blank" rel="noopener">{{button_1}} {{> icon-arrow}}</a><a class="btn btn-line" href="{{settings.form_biz}}" target="_blank" rel="noopener">{{button_2}}</a></div>
+</div></section>{{/p.closing}}
+{{> footer}}

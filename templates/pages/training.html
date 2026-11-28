@@ -46,12 +46,17 @@
 
 {{#p.lecturers}}<section class="sec bg-pearl"><div class="wrap">
  <div class="head center">{{> shead}}</div>
+ {{#core_title}}<h3 class="lec-h">{{core_title}}</h3>{{/core_title}}
  <div class="rail c4" data-rail>
   {{#items}}<article class="card person"><div class="ph"><img src="{{photo}}" alt="{{name}}" loading="lazy" style="object-position:{{focus}}"></div><div class="bd">{{#link}}<a class="nm" href="{{link}}">{{name}}</a>{{/link}}{{^link}}<span class="nm">{{name}}</span>{{/link}}<div class="cat">{{role}}</div><p class="ex">{{text}}</p></div></article>{{/items}}
  </div>
  {{> rail-ctrl}}
- {{#note}}<p class="center mt" style="color:var(--dgold);font-weight:500">{{note}}</p>{{/note}}
- <div class="center mt-s"><a class="btn btn-line" href="{{settings.line_url}}" target="_blank" rel="noopener">{{p.lecturers.button}} {{> icon-arrow}}</a></div>
+ {{#external_title}}<h3 class="lec-h mt-l">{{external_title}}</h3>{{/external_title}}
+ <div class="g g-4 lec-ext">
+  {{#external}}<article class="card person"><div class="ph"><img src="{{photo}}" alt="{{name}}" loading="lazy" style="object-position:{{focus}}"></div><div class="bd"><span class="nm">{{name}}</span><div class="cat">{{role}}</div><p class="ex">{{text}}</p></div></article>{{/external}}
+  <article class="card person lec-soon"><div class="soon-in"><b>{{note}}</b><span>依課程主題邀請業界講師</span></div></article>
+ </div>
+ <div class="center mt"><a class="btn btn-line" href="{{settings.line_url}}" target="_blank" rel="noopener">{{p.lecturers.button}} {{> icon-arrow}}</a></div>
 </div></section>{{/p.lecturers}}
 
 {{#p.audience}}<section class="sec"><div class="wrap">

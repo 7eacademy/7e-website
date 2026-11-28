@@ -1,178 +1,137 @@
-# 第十三批更新（2026-11-02）：LINE 會員加入、隱私權政策
+# 7E 商學院官網｜工程交接說明
 
-- 新頁面 `member.html`「加入 7E 會員」：用 LINE 一鍵加入，再補上姓名、手機、Email（必填）與公司資料（選填）。
-- 新頁面 `privacy.html`「隱私權政策」：頁尾、會員表單都有連結；申請 LINE Email 權限時要用到這頁。
-- 入口：頁首（大螢幕）、手機選單、聯絡我們頁、商業教育頁的「加入會員」按鈕、頁尾。
-- 會員資料寫進 Google 試算表的「會員名單」分頁（同一位 LINE 使用者再次登入時會更新資料，不會重複），並寄通知信。
-- `backend/apps-script.gs` 已更新：同時處理官網表單和會員加入。Channel secret 存在 Apps Script 的「指令碼屬性」，不放在網站上。
-- 後台新增「頁面｜加入會員」「頁面｜隱私權政策」，網站設定多了「LINE Login 頻道 Channel ID」。
+給負責搬移網站的工程師。本文件說明網站怎麼組成、怎麼建置、搬到新空間要改哪些設定。
+更新紀錄請看 `CHANGELOG.md`。
 
 ---
 
-# 第十二批更新（2026-11-01）：所有頁面都能在後台修改
+## 1. 網站是什麼
 
-- **後台新增「頁面｜…」項目**：首頁、關於7E、顧問團隊列表、三位顧問的完整介紹、品牌行銷服務、企業內訓、商業教育課程、最新文章／最新消息／課程回顧的頁首文字、聯絡我們。每一段文字、項目、照片都能修改、新增、刪除。
-- **「全站共用」**：可以改頁尾標語、顧問頁的預約區說明，以及每頁最下方的行動區文字。
-- **版型不變**：只有要調整版型時才需要改程式。資料放在 `content/pages/*.json`，版型放在 `templates/`。
-- **新增欄位要重新產生後台設定**：若之後在 json 裡新增了欄位，在電腦執行 `python3 backend/gen-pages-config.py`，會重新產生 `.pages.yml` 和 `pages-config.txt`。一般改內容不用做這一步。
-- **防止查看原始碼**：停用右鍵選單、Ctrl/⌘+U、F12、開發者工具快捷鍵、拖曳圖片，輸出的 HTML 也壓縮成一行。這只能擋一般訪客，懂技術的人仍然可以用其他方式看到網頁內容。
-
----
-
-# 第十批更新（2026-11-01）
-
-- **滑動更順**：拿掉頁首和跳轉列的半透明模糊效果，關於頁跳轉列不再干擾頁面捲動。
-- **手機版跳轉列**：改成包在外框裡左右滑動。
-- **品牌行銷服務頁**：換上小鈴的頭像（不再被裁到），永好林志柔、E@POS 陳奎元加上頭像。
-- **企業內訓講師陣容**：換成半身照，順序是黃凱鈴、林彥廷、蘇琮瑜（協力）、黃榮漢（協力），最後加上「協力講師陸續新增中」。
-- **小鈴個人頁新增**：
-  - 以人為本，先回到內核
-  - 人才定位・天賦課程
-  - 「商業課程 & 企業內訓」和「學員反饋」兩個框欄
-  - 媒體訪談（YouTube 影片在網頁內播放）
-- **琮瑜個人頁新增**：講座與課程照片，依場次分組。
-- **新功能「課程回顧」**：後台可以新增主題、日期、地點、講師、內容，以及照片最多 10 張。照片會在網站更新時自動壓縮成縮圖。顯示位置：商業教育課程頁、小鈴個人頁，以及「課程回顧」頁（頁尾有連結）。
-- **服務頁不再顯示統籌區塊**：企業內訓、商業教育、品牌行銷服務頁，拿掉顧問統籌的介紹區塊。
-- **常見問題改成後台編輯**：後台「常見問題（企業內訓・商業教育）」可以新增、修改、隱藏問答。
-- **換頁一律從頁首開始**：不沿用上一頁的捲動位置。
-- **最新消息**：後台每則消息都可以貼上該篇 IG 貼文網址，點圖就會直接打開那篇貼文。
-
-**照片處理：** 照片中的商業機密、課程內容、學員姓名或帳號、價格、顧問個人聯絡方式，都已輕微模糊或裁掉，人像不受影響。
-
----
-
-# 7E 商學院官網｜響應式改版（2026-10）更新說明
-
-這一版的區塊順序和文字都照原本的官網。手機、平板、電腦共用同一套版面，不再分成 `src/` 電腦版和 `src/m/` 手機版。
-網址都沒有變；舊的手機版網址（/m/...）會自動導向新頁面。
-
-**內容只套用了這些新增和修改：**
-
-- 顧問團隊改成三位：黃凱鈴、林彥廷、蘇琮瑜。
-- 服務總覽調整：
-  - 「品牌行銷 & 資源整合」加入「創業輔導」。
-  - 「顧問服務」改名為「顧問團隊服務」，並更新服務細項。
-  - 加上每項服務的統籌顧問。
-- 林彥廷個人頁加入：
-  - 顧問團隊服務細項
-  - 代表實績、學經歷、專業認證
-  - 講座與活動照片
-- 蘇琮瑜統籌企業內訓與商業教育：在企業內訓頁、商業教育頁和她的個人頁補上說明。
-- 品牌故事改成 2013 → 2026 的版本，並加上時間軸。
-- 關於頁「品牌理念」的圖片換成大樹插圖：樹根是教育，枝葉是品牌行銷，土壤是人脈資源。
-- 品牌行銷服務頁的每項服務加上負責人照片和合作夥伴 Logo。
-- 協力夥伴加入 E@POS、她薈 HERHUI。
-- 頁首固定在上方，並換上清楚的 LINE 圖示。
-- 常見問題可以點開；表單的下拉選單可以選擇。
-
-## 這次怎麼上傳（只需做一次）
-
-1. 到 GitHub 倉庫 `7eacademy/7e-website`，點「Add file」→「Upload files」。
-2. 把解壓縮後資料夾裡的這些項目拖進去，然後按「Commit changes」：
-   - 資料夾：`assets`、`templates`、`images`、`content`、`backend`
-   - 檔案：`build.mjs`、`package.json`、`README.md`、`pages-config.txt`
-   - `media` 資料夾沒有變，可以不用重傳。
-3. 更新後台設定：
-   1. 打開 `pages-config.txt`，全選並複製。
-   2. 打開 `.pages.yml`，點鉛筆（Edit）。
-   3. 全選，貼上 →「Commit changes」。
-4. 刪除不再使用的 `src` 資料夾：進入 `src` →「⋯」→「Delete directory」。不刪也不影響網站。
-5. 約 2 分鐘後，Cloudflare 會自動更新網站。
-
-後台多了「官網預約表單欄位」，可以增減三位顧問、企業內訓和聯絡我們表單的欄位與選項。
-頁面上的固定文字（例如關於頁、品牌行銷服務頁）寫在 `templates/pages/` 裡的檔案。
-
----
-
-# 7E 商學院官網｜上架與後台使用教學
-
-這個資料夾就是整個官網。網站本身放在 **GitHub**（存檔案），由 **Cloudflare Pages** 免費對外發布，
-內容用 **Pages CMS** 網頁後台編輯，官網表單的資料存進 **Google 試算表**。
+- **純靜態網站**：`build.mjs`（Node.js）把 `templates/`（版型）＋ `content/`（內容）組成 HTML，輸出到 `dist/`。
+- **沒有資料庫、沒有伺服器端程式**。表單與 LINE 會員走 Google Apps Script（見第 5 節）。
+- **後台**是 [Pages CMS](https://app.pagescms.org)：直接讀寫 GitHub repo 裡的 `content/`、`media/`，存檔即 commit。設定檔是 `.pages.yml`。
+- 目前部署：GitHub `7eacademy/7e-website` → Cloudflare Pages（push 自動建置）→ `https://7e-website.pages.dev`
 
 ```
-你在後台改內容 → 存到 GitHub → Cloudflare 自動重新產生網站（約 1–2 分鐘）→ 網站更新
+GitHub repo ──(Pages CMS 編輯即 commit)──┐
+                                        ▼
+                         Cloudflare Pages：npm run build → dist/
+                                        ▼
+                               https://7e-website.pages.dev
 ```
 
-> 為什麼不用 GitHub Pages？GitHub 規定 Pages 不能用來經營線上生意或以商業交易為主的網站，
-> 7E 有課程收費與報名，所以改用可以商用、同樣免費的 Cloudflare Pages。
+## 2. 本機建置
 
----
+需求：Node.js 20 以上。
 
-## 第 1 步：把網站檔案放上 GitHub
+```bash
+npm install          # gray-matter、marked；sharp 為選用（產生縮圖）
+npm run build        # 輸出到 dist/（每次會先清空 dist/）
+npm run preview      # http://localhost:8080 預覽
+```
 
-1. 登入 GitHub（帳號 7eacademy），右上角「＋」→ **New repository**。
-2. Repository name 填 `7e-website`，選 **Private**（私人），按 **Create repository**。
-3. 在新倉庫頁面點 **uploading an existing file**。
-4. 把這個資料夾裡的**所有檔案和資料夾**拖進去（一次最多 100 個檔案，本資料夾約 100 個）→ 按 **Commit changes**。
+- `sharp` 裝不起來也能建置，只是課程回顧與文章內圖不會產生壓縮縮圖（會直接用原圖）。
+- 建置完成會印出「完成：N 頁」。若出現「還有未套用的 {{ }} 標籤」代表版型或內容欄位不一致。
 
-> ⚠️ Mac 的 Finder 預設會隱藏「.」開頭的檔案。上傳後請確認倉庫裡有 `.pages.yml`（後台設定）。
-> 如果沒有：在 GitHub 倉庫頁按 **Add file → Create new file**，檔名打 `.pages.yml`，
-> 把資料夾裡 `pages-config.txt` 的內容整份貼上，按 **Commit changes**。
+## 3. 檔案結構
 
-## 第 2 步：用 Cloudflare Pages 發布網站
+| 路徑 | 內容 |
+|---|---|
+| `build.mjs` | 建置程式（簡易 Mustache 版型引擎、文章 SEO、結構化資料、sitemap、縮圖、轉址） |
+| `templates/pages/*.html` | 各頁版型；`_article.html` 是文章內頁 |
+| `templates/partials/*.html` | 共用區塊（head、header、footer、表單、icon…） |
+| `content/pages/*.json` | **每一頁的文字與圖片**（後台「頁面文字」編輯的就是這些） |
+| `content/articles/*.md` | 最新文章（含 SEO 欄位、FAQ、延伸閱讀） |
+| `content/news/*.md` | 最新消息（IG 貼文連結） |
+| `content/courses/*.md` | 商業教育課程卡片 |
+| `content/recaps/*.md` | 課程回顧 |
+| `content/consultants/*.md` | 顧問卡片（`show: false` 為下架） |
+| `content/settings.json` | 全站設定：LINE、IG、FB、聯絡資訊、表單網址、網站正式網址、Search Console 驗證碼 |
+| `content/forms.json`、`faq-*.json`、`plans.json`、`partners.json` | 表單欄位、FAQ、方案、協力夥伴 |
+| `assets/` | `site.css`、`site.js`（選單、輪播、燈箱、表單）、`member.js`（LINE 會員） |
+| `images/`、`media/` | 圖片。`media/` 是後台上傳區 |
+| `backend/apps-script.gs` | Google Apps Script（表單接收＋LINE 會員），部署在 Google，不在網站主機上 |
+| `backend/gen-pages-config.py` | 重新產生 `.pages.yml`（改了 `content/pages/*.json` 結構才需要執行） |
+| `.pages.yml`、`pages-config.txt` | Pages CMS 後台設定（兩份內容相同） |
+| `deploy/` | 搬到 nginx／Apache 時可參考的設定範例 |
 
-1. 到 https://dash.cloudflare.com 註冊／登入（免費方案即可）。
-2. 左側 **Workers & Pages** → **Create** → 選 **Pages** → **Connect to Git**。
-3. 授權 GitHub，選 `7e-website` 倉庫 → **Begin setup**。
-4. 設定：
-   - Production branch：`main`
-   - Framework preset：`None`
-   - Build command：`npm run build`
-   - Build output directory：`dist`
-5. 按 **Save and Deploy**。完成後會得到網址，例如 `https://7e-website.pages.dev`。
-6. 要用自己的網域：專案頁 → **Custom domains** → **Set up a custom domain**，照畫面設定 DNS。
-7. 網址確定後，到後台「網站設定 → 網站正式網址」填上（Google 搜尋網站地圖會用到）。
+`dist/` 由建置產生，不需版控。
 
-之後每次在後台存檔，Cloudflare 都會自動更新網站。免費方案每月 500 次更新，日常使用綽綽有餘。
+## 4. 搬到新空間：必須處理的事項
 
-## 第 3 步：開通網頁後台（Pages CMS）
+### 4-1 網址不帶 .html（重要）
+網站所有內部連結、canonical、sitemap 都用「不帶 .html」的網址（例如 `/about`、`/member`）。
+Cloudflare Pages 會自動處理；**其他主機要設定**：請求 `/about` 時回傳 `about.html`，請求 `/about.html` 時 301 到 `/about`。
+- LINE 登入回呼網址固定是 `https://<網域>/member`，這條沒設好，會員登入會失敗。
+- 範例：`deploy/nginx.conf.example`、`deploy/apache.htaccess.example`。
 
-1. 到 https://app.pagescms.org ，用 GitHub 帳號登入。
-2. 依畫面指示安裝 Pages CMS 的 GitHub App，選擇 `7e-website` 倉庫。
-3. 打開倉庫，左側就會出現後台選單：
+### 4-2 轉址規則
+建置時會產生 `dist/_redirects`（Cloudflare／Netlify 格式），內容是舊網址 → 新網址（舊手機版 `/m/`、已下架顧問頁、文章舊網址）。
+換到 nginx／Apache 時，請把這些規則轉成對應寫法（範例檔內已附上目前的規則）。
 
-| 後台選單 | 可以做的事 | 網站上出現的位置 |
+### 4-3 404 頁
+建置會產生 `dist/404.html`（目前與首頁相同），請設為主機的 404 頁。
+
+### 4-4 自動建置
+內容編輯者用 Pages CMS 改內容，改完只會 commit 到 GitHub。新空間需要「GitHub 有新 commit → 自動 `npm run build` → 上傳 `dist/`」的流程，例如：
+- 繼續用 Cloudflare Pages／Netlify／Vercel（直接連 GitHub，設定 build command `npm run build`、output `dist`）；或
+- GitHub Actions 建置後以 rsync／FTP 部署到主機。
+
+**沒有自動建置的話，後台改的內容不會出現在網站上。**
+
+### 4-5 換網域時要同步修改
+
+| 項目 | 位置 | 說明 |
 |---|---|---|
-| 最新文章 | 新增／修改／刪除文章、上傳封面、寫內文、設編輯精選、取消發布 | 首頁「最新文章」、文章頁、每篇文章內頁 |
-| 最新消息（IG 貼文） | 上傳貼文圖、介紹文字、IG 貼文網址 | 首頁最新 4 則、最新消息頁 |
-| 商業教育｜課程與檢測 | 課程名稱、說明、價格、按鈕文字、報名連結、圖片、排序、上下架 | 商業教育課程頁 |
-| 企業內訓｜五獸方案與價格 | 方案名稱、價格、說明條列、按鈕連結 | 企業內訓頁 |
-| 顧問團隊 | 姓名、職稱、照片、專長標籤、介紹、案例、排序 | 首頁顧問卡、顧問團隊頁 |
-| 協力夥伴 | 夥伴名稱、Logo | 首頁協力夥伴 |
-| 網站設定 | LINE、IG、FB、Email、電話、地址、服務時間、各表單網址 | 全站 |
+| 網站正式網址 | 後台「網站設定」→ `site_url`（`content/settings.json`） | 影響 canonical、sitemap、Open Graph、結構化資料 |
+| LINE Login 回呼網址 | LINE Developers → Provider「7E商學院」→ LINE Login 頻道（Channel ID 2012270476）→ Callback URL | 加入 `https://<新網域>/member`（保留舊的直到切換完成） |
+| Google Search Console | 新增新網域資源 | 驗證碼貼到後台「網站設定 → Google Search Console 驗證碼」，再提交 `sitemap.xml`，並用「網址變更」工具 |
+| 舊網址轉新網址 | 舊站（`7e-website.pages.dev`） | 建議整站 301 到新網域，保留搜尋排名 |
+| 隱私權政策網址 | LINE Login 的 Email 權限申請 | 使用 `https://<新網域>/privacy` |
 
-如果要讓其他人一起管理，在倉庫的 Settings → Collaborators 邀請他們的 GitHub 帳號即可。
+## 5. 表單與 LINE 會員（Google Apps Script）
 
-## 第 4 步：開通官網表單（存進 Google 試算表）
+- 程式：`backend/apps-script.gs`，綁定在公司 Google 帳號（7eacademy.unicorn@gmail.com）的試算表「7E官網資料」。
+- 網站送出位置：`content/settings.json` 的 `form_endpoint`（Apps Script 網頁應用程式 `/exec` 網址）。
+- 功能：
+  - 官網表單（顧問預約、企業內訓諮詢、聯絡我們）→ 每種表單一個分頁＋通知信。
+  - LINE 會員：`assets/member.js` 走 LINE Login（OAuth 2.1，scope `profile openid email`）→ Apps Script 用 code 換 token、驗證 id_token → 寫入「會員名單」分頁。
+- **Channel secret 只存在 Apps Script「指令碼屬性」**（`LINE_CHANNEL_ID`、`LINE_CHANNEL_SECRET`），不在 repo、網站或後台裡。請勿把 secret 放進程式碼。
+- 搬主機**不需要**重新部署 Apps Script；只有換網域時要更新 LINE 回呼網址（4-5）。
+- 修改 Apps Script 後要「部署 → 管理部署作業 → 編輯 → 版本：新版本 → 部署」，網址不變。
+- `form_personal`、`form_biz`、`form_four`、`form_beast` 是另外四支外部報名表單（Google Apps Script），由業主維護。
 
-官網上的「顧問預約」「企業內訓諮詢」「聯絡我們」表單，送出後要有地方接收：
+## 6. 後台（Pages CMS）
 
-1. 建立一份新的 Google 試算表，命名「7E 官網表單資料」。
-2. 上方選單 **擴充功能 → Apps Script**，刪掉原本內容，把 `backend/apps-script.gs` 整份貼上，按儲存。
-3. 右上角 **部署 → 新增部署作業** → 齒輪選「網頁應用程式」：
-   - 執行身分：**我**
-   - 誰可以存取：**所有人**
-4. 按 **部署**，第一次會要求授權（選自己的帳號 → 進階 → 前往），完成後複製「網頁應用程式網址」。
-5. 回到後台「網站設定 → 官網表單接收網址」貼上 → 存檔。
+- 登入：https://app.pagescms.org，用有 repo 權限的 GitHub 帳號。
+- 若 repo 換位置或改名，需在 Pages CMS 重新連結；`.pages.yml` 不用改。
+- 後台分類依網站選單排列（首頁、選單・頁尾、關於7E、顧問團隊、最新文章、最新消息、品牌行銷服務、企業內訓、商業教育課程、品牌公關經理人、聯絡我們、加入會員、網站設定）。
+- `content/pages/*.json` 新增或刪除欄位後，執行 `python3 backend/gen-pages-config.py` 重新產生 `.pages.yml`（需 PyYAML）。一般改內容不用。
+- 圖片欄位：後台存的路徑可能是 `/media/...`，建置時會自動去掉開頭斜線。
+- 文章內文是 rich-text（存成 Markdown），內文插入的 `media/` 圖片建置時會壓成 1280px 寬。
 
-完成後，每一筆表單會依類型存在不同分頁（例如「顧問預約｜黃凱鈴」「聯絡我們」），
-有「處理狀態」欄可以自己標記，並寄通知信到 7eacademy.unicorn@gmail.com。
-還沒完成這一步之前，表單送出時會提示訪客改用官方 LINE@。
+## 7. 新增一個頁面的做法
 
-## 課程下單與預約怎麼運作
+1. 新增 `templates/pages/<name>.html`（參考 `pr-manager.html`）。
+2. 新增 `content/pages/<name>.json`。
+3. 在 `build.mjs` 的 `PAGES` 陣列加一行 `['<name>', '頁面標題', '<選單 key>']`，並加入 `RESERVED`。
+4. 在 `backend/gen-pages-config.py` 的 `PAGES` 與 `LAYOUT` 加入，執行後更新 `.pages.yml`。
+5. 要出現在選單：後台「選單・頁尾・共用區塊 → 上方選單」新增。
 
-- 課程與檢測卡片的按鈕，連到你在後台填的表單網址（職能四獸、職能五獸、個人／商業品牌 7E 健檢等 Google 表單）。
-- 付費項目在表單最後提供匯款資訊，報名資料存在各表單原本的 Google 試算表。
-- 要新增一個課程：後台「商業教育｜課程與檢測」→ 新增 → 填名稱、價格、按鈕連結 → 存檔。
+## 8. 安全與內容規範（業主要求）
 
----
+- 不公開顧問個人電話、Email、LINE 或 QR code，一律走 7E 官方管道。
+- 不公開講師／顧問費用與合作方內部報價；職能四獸計算方式為商業機密，不得公開。
+- 商業機密或重要課程內容的照片需模糊處理（人像不受影響）。
+- `templates/partials/head.html` 內有防止右鍵、F12、Ctrl+U 的腳本，HTML 輸出時也會壓縮成一行。這只能擋一般訪客。
+- repo 裡沒有任何密碼或金鑰；Apps Script 端的密鑰請勿移入 repo。
 
-## 給技術人員
+## 9. 外部服務帳號一覽（請向業主確認權限）
 
-- `templates/pages/`：各頁範本（手機、平板、電腦共用）；`_article.html` 是文章內頁範本；`templates/partials/` 是頁首、頁尾等共用區塊。
-- `content/`：後台編輯的資料（文章、消息、課程、方案、顧問、夥伴、設定）。
-- `media/`：圖片；後台上傳的新圖片也會放在這裡。
-- `build.mjs`：把範本與資料組成 `dist/` 網站（範本語法相容 Mustache）。
-- 本機預覽：`npm install && npm run build && npm run preview`，開 http://localhost:8080
-- 電腦版設計寬 1440、手機版 375；`assets/site.js` 會依螢幕寬度自動切換 `/` 與 `/m/`，並在較小螢幕等比例縮放。
-- 其他頁面（關於 7E、品牌行銷服務、顧問個人頁等）的固定文字在 `templates/pages/*.html`，可直接在 GitHub 網頁上編輯。
+| 服務 | 用途 |
+|---|---|
+| GitHub `7eacademy/7e-website` | 原始碼與內容 |
+| Cloudflare Pages | 目前的主機與自動建置 |
+| Pages CMS | 後台 |
+| Google（7eacademy.unicorn@gmail.com） | Apps Script、試算表「7E官網資料」、Search Console |
+| LINE Developers（Provider：7E商學院） | LINE Login 頻道 2012270476；官方帳號 @781gijbe |
