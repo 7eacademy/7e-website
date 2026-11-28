@@ -143,24 +143,30 @@
     "works_title": "案例作品",
     "works_wide": [
       {
-        "caption": "橫式案例 1"
+        "image": "media/cases/qiyou-temple-aerial.jpg",
+        "caption": "宮廟建築空拍紀錄"
       },
       {
-        "caption": "橫式案例 2"
+        "image": "media/cases/qiyou-ping-3d-printer.jpg",
+        "caption": "PING 3D 列印機 產品影片"
       }
     ],
     "works_tall": [
       {
-        "caption": "直式案例 1"
+        "image": "media/cases/qiyou-space-tiles.jpg",
+        "caption": "空間形象短影音"
       },
       {
-        "caption": "直式案例 2"
+        "image": "media/cases/qiyou-law-shorts.jpg",
+        "caption": "法律知識短影音"
       },
       {
-        "caption": "直式案例 3"
+        "image": "media/cases/qiyou-moving-castle.jpg",
+        "caption": "移動城堡 品牌形象影片"
       },
       {
-        "caption": "直式案例 4"
+        "image": "media/cases/qiyou-jtlegend.jpg",
+        "caption": "JTLEGEND 產品開箱影片"
       }
     ]
   },
