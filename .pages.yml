@@ -95,13 +95,13 @@ content:
         - name: who
           label: 統籌
           type: string
+        - name: tagline
+          label: 一句話標語
+          type: string
         - name: items
           label: 項目
           type: string
           list: true
-        - name: tagline
-          label: 一句話標語
-          type: string
         - name: link
           label: 連結（頁面或網址）
           type: string
@@ -1288,6 +1288,40 @@ content:
       - name: highlight_text
         label: 重點框內文
         type: text
+    - name: plans
+      label: 方案
+      type: object
+      fields:
+      - name: eyebrow
+        label: 小標（英文）
+        type: string
+      - name: title
+        label: 標題
+        type: string
+      - name: lead
+        label: 說明文字
+        type: text
+      - name: items
+        label: 項目
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: 標籤
+          type: string
+        - name: title
+          label: 標題
+          type: string
+        - name: period
+          label: 期間
+          type: string
+        - name: bullets
+          label: 重點
+          type: string
+          list: true
+      - name: note
+        label: 備註文字
+        type: text
     - name: resume
       label: 學經歷表
       type: object
@@ -1665,9 +1699,6 @@ content:
       - name: logo
         label: Logo
         type: image
-      - name: logo_text
-        label: 沒有 Logo 時顯示的文字
-        type: string
       - name: card_who
         label: 總覽卡負責人
         type: string
@@ -1756,9 +1787,6 @@ content:
       - name: logo
         label: Logo
         type: image
-      - name: logo_text
-        label: 沒有 Logo 時顯示的文字
-        type: string
       - name: card_who
         label: 總覽卡負責人
         type: string
@@ -1817,15 +1845,9 @@ content:
       - name: nav
         label: 跳轉標籤文字
         type: string
-      - name: avatar
-        label: 頭像
-        type: image
       - name: logo
         label: Logo
         type: image
-      - name: logo_text
-        label: 沒有 Logo 時顯示的文字
-        type: string
       - name: card_who
         label: 總覽卡負責人
         type: string
@@ -1869,7 +1891,7 @@ content:
           label: 圖說
           type: string
       - name: works_tall
-        label: 直式案例（4 格，放直的照片）
+        label: 直式案例（4 格，放直的照片 9:16）
         type: object
         list: true
         fields:
@@ -1904,9 +1926,6 @@ content:
       - name: logo
         label: Logo
         type: image
-      - name: logo_text
-        label: 沒有 Logo 時顯示的文字
-        type: string
       - name: card_who
         label: 總覽卡負責人
         type: string
@@ -1987,9 +2006,6 @@ content:
       - name: logo
         label: Logo
         type: image
-      - name: logo_text
-        label: 沒有 Logo 時顯示的文字
-        type: string
       - name: card_who
         label: 總覽卡負責人
         type: string
@@ -2086,9 +2102,6 @@ content:
       - name: logo
         label: Logo
         type: image
-      - name: logo_text
-        label: 沒有 Logo 時顯示的文字
-        type: string
       - name: card_who
         label: 總覽卡負責人
         type: string
@@ -2169,12 +2182,6 @@ content:
       - name: nav
         label: 跳轉標籤文字
         type: string
-      - name: avatar
-        label: 頭像
-        type: image
-      - name: logo
-        label: Logo
-        type: image
       - name: logo_text
         label: 沒有 Logo 時顯示的文字
         type: string
@@ -2451,6 +2458,35 @@ content:
       - name: button
         label: 按鈕文字
         type: string
+      - name: lead
+        label: 說明文字
+        type: text
+      - name: core_title
+        label: 內核講師標題
+        type: string
+      - name: external_title
+        label: 外聘講師標題
+        type: string
+      - name: external
+        label: 外聘講師（可新增）
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: 名稱
+          type: string
+        - name: role
+          label: 職稱
+          type: string
+        - name: text
+          label: 內文
+          type: text
+        - name: photo
+          label: 照片
+          type: image
+        - name: focus
+          label: 照片對焦位置（例：center 15%）
+          type: string
     - name: audience
       label: 依對象規劃
       type: object
@@ -2937,6 +2973,229 @@ content:
     - name: empty
       label: 沒有內容時顯示
       type: string
+- name: pr
+  label: 🤝 品牌公關經理人
+  type: group
+  items:
+  - name: page-pr-manager
+    label: 頁面文字
+    type: file
+    path: content/pages/pr-manager.json
+    format: json
+    fields:
+    - name: banner
+      label: 頁面上方大標區
+      type: object
+      fields:
+      - name: word
+        label: 背景大字（英文）
+        type: string
+      - name: eyebrow
+        label: 小標（英文）
+        type: string
+      - name: title
+        label: 標題
+        type: string
+      - name: text
+        label: 內文
+        type: text
+      - name: note
+        label: 備註文字
+        type: text
+    - name: why
+      label: 7E 的不同
+      type: object
+      fields:
+      - name: eyebrow
+        label: 小標（英文）
+        type: string
+      - name: title
+        label: 標題
+        type: string
+      - name: lead
+        label: 說明文字
+        type: text
+      - name: cards
+        label: 卡片
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: 標題
+          type: string
+        - name: text
+          label: 內文
+          type: text
+    - name: scope
+      label: 服務範疇
+      type: object
+      fields:
+      - name: eyebrow
+        label: 小標（英文）
+        type: string
+      - name: title
+        label: 標題
+        type: string
+      - name: lead
+        label: 說明文字
+        type: text
+      - name: stages
+        label: 三階段服務
+        type: object
+        list: true
+        fields:
+        - name: 'no'
+          label: 編號
+          type: string
+        - name: title
+          label: 標題
+          type: string
+        - name: en
+          label: 英文名稱
+          type: string
+        - name: text
+          label: 內文
+          type: text
+        - name: bullets
+          label: 重點
+          type: string
+          list: true
+    - name: how
+      label: 經理人怎麼進駐
+      type: object
+      fields:
+      - name: eyebrow
+        label: 小標（英文）
+        type: string
+      - name: title
+        label: 標題
+        type: string
+      - name: items
+        label: 項目
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: 標題
+          type: string
+        - name: text
+          label: 內文
+          type: text
+      - name: note
+        label: 備註文字
+        type: text
+    - name: plans
+      label: 方案
+      type: object
+      fields:
+      - name: eyebrow
+        label: 小標（英文）
+        type: string
+      - name: title
+        label: 標題
+        type: string
+      - name: lead
+        label: 說明文字
+        type: text
+      - name: items
+        label: 項目
+        type: object
+        list: true
+        fields:
+        - name: label
+          label: 標籤
+          type: string
+        - name: title
+          label: 標題
+          type: string
+        - name: text
+          label: 內文
+          type: text
+        - name: bullets
+          label: 重點
+          type: string
+          list: true
+      - name: note
+        label: 備註文字
+        type: text
+    - name: steps
+      label: 步驟
+      type: object
+      fields:
+      - name: eyebrow
+        label: 小標（英文）
+        type: string
+      - name: title
+        label: 標題
+        type: string
+      - name: items
+        label: 項目
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: 標題
+          type: string
+        - name: text
+          label: 內文
+          type: text
+    - name: fit
+      label: 適合對象
+      type: object
+      fields:
+      - name: eyebrow
+        label: 小標（英文）
+        type: string
+      - name: title
+        label: 標題
+        type: string
+      - name: tags
+        label: 標籤
+        type: string
+        list: true
+    - name: case
+      label: 合作案例
+      type: object
+      fields:
+      - name: eyebrow
+        label: 小標（英文）
+        type: string
+      - name: title
+        label: 標題
+        type: string
+      - name: label
+        label: 標籤
+        type: string
+      - name: items
+        label: 項目
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: 標題
+          type: string
+        - name: text
+          label: 內文
+          type: text
+    - name: closing
+      label: 段落結尾文字
+      type: object
+      fields:
+      - name: eyebrow
+        label: 小標（英文）
+        type: string
+      - name: title
+        label: 標題
+        type: string
+      - name: lead
+        label: 說明文字
+        type: text
+      - name: button_1
+        label: 按鈕 1 文字
+        type: string
+      - name: button_2
+        label: 按鈕 2 文字
+        type: string
 - name: contact
   label: ✉️ 聯絡我們
   type: group
