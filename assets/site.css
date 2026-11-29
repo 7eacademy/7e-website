@@ -661,3 +661,13 @@ select.in{appearance:none;-webkit-appearance:none;cursor:pointer;background:#fff
 .pr-plans .plan{border-top:3px solid var(--gold)}
 .pr-case{max-width:880px;margin:0 auto;grid-template-columns:1fr!important}
 .lec-h.mt-l{margin-top:clamp(36px,4vw,52px)}
+/* 右下角社群浮標（官方 LINE、IG） */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;gap:12px}
+.fab a{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 18px rgba(20,26,36,.22);transition:transform .2s,box-shadow .2s}
+.fab a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,26,36,.28)}
+.fab-line{background:#06C755}
+.fab-line .ico-line{width:34px;height:34px}
+.fab-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.fab-ig svg{width:26px;height:26px;stroke-width:2}
+@media (max-width:640px){.fab{gap:10px}.fab a{width:48px;height:48px}.fab-line .ico-line{width:30px;height:30px}.fab-ig svg{width:23px;height:23px}}
+@media print{.fab{display:none}}
