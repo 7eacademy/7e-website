@@ -693,3 +693,5 @@ select.in{appearance:none;-webkit-appearance:none;cursor:pointer;background:#fff
 .rc-gal:not(.big) a:first-child{grid-column:auto;grid-row:auto}
 .rc-gal.wide-last2 a:nth-last-child(-n+2){grid-column:span 2;aspect-ratio:2/1}
 @media (max-width:639px){.rc-gal.wide-last2 a:nth-last-child(-n+2){grid-column:auto;aspect-ratio:1}.rc-gal.wide-last2 a:last-child{grid-column:span 2;aspect-ratio:2/1}}
+/* 浮標：讓手機（iOS Safari、LINE 內建瀏覽器）捲動時穩定跟著畫面 */
+.fab{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
