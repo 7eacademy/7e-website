@@ -690,3 +690,6 @@ select.in{appearance:none;-webkit-appearance:none;cursor:pointer;background:#fff
 @media (min-width:640px){.thumbs.rc-gal{grid-template-columns:repeat(4,1fr)}.rc-gal.wide-last a:last-child{grid-column:span 2;aspect-ratio:auto}}
 .rc-gal.wide-last a:last-child{grid-column:span 2;aspect-ratio:2/1}
 .rc-t img{border-radius:14px}
+.rc-gal:not(.big) a:first-child{grid-column:auto;grid-row:auto}
+.rc-gal.wide-last2 a:nth-last-child(-n+2){grid-column:span 2;aspect-ratio:2/1}
+@media (max-width:639px){.rc-gal.wide-last2 a:nth-last-child(-n+2){grid-column:auto;aspect-ratio:1}.rc-gal.wide-last2 a:last-child{grid-column:span 2;aspect-ratio:2/1}}
