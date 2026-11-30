@@ -22,7 +22,7 @@
  <div class="head">{{> shead}}</div>
  <div class="tags">{{#tags}}<span class="tag dark">{{.}}</span>{{/tags}}</div>
  <div class="sub-head mt-l"><h3 class="h3" style="font-size:24px">{{gallery_title}}</h3><a class="more" href="recaps.html">看全部課程回顧 {{> icon-arrow}}</a></div>
- <div class="gallery ov mt-s">{{#show_recap}}{{#recaps_home.0}}{{#recaps_home.0.eling_list}}<figure class="{{#_first}}big{{/_first}}"><a href="{{big}}" data-lb="eling"><img src="{{thumb}}" alt="{{recaps_home.0.title}}" loading="lazy" decoding="async"></a>{{#_first}}<figcaption>{{recaps_home.0.title}}</figcaption>{{/_first}}</figure>{{/recaps_home.0.eling_list}}{{/recaps_home.0}}{{/show_recap}}{{> sessions}}</div>
+ <div class="gallery ov mt-s">{{#show_recap}}{{#eling_gallery}}<figure class="{{#is_big}}big{{/is_big}}"><a href="{{big}}" data-lb="eling"><img src="{{thumb}}" alt="{{caption}}" loading="lazy" decoding="async"></a>{{#caption}}<figcaption>{{caption}}</figcaption>{{/caption}}</figure>{{/eling_gallery}}{{/show_recap}}{{> sessions}}</div>
 </div></section>{{/p.talent}}
 
 {{#p.testimonials}}<section class="sec bg-pearl"><div class="wrap">

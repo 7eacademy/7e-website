@@ -17,6 +17,11 @@ photos:
 - /media/recaps/2026-four-beasts-first/05.jpg
 - /media/recaps/2026-four-beasts-first/06.jpg
 - /media/recaps/2026-four-beasts-first/07.jpg
+eling_photos:
+- /media/recaps/2026-four-beasts-first/06.jpg
+- /media/recaps/2026-four-beasts-first/01.jpg
+- /media/recaps/2026-four-beasts-first/02.jpg
+- /media/recaps/2026-four-beasts-first/04.jpg
 show: true
 ---
 2023 年「職能四獸」第一場示範公開課，也是這套系統的初版。從青龍、朱雀、白虎、玄武四種職能原型，看懂自己的天賦，也看懂身邊的夥伴：先找到自己的位置，再談團隊合作。

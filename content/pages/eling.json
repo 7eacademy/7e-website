@@ -19,7 +19,11 @@
       },
       {
         "num": "3",
-        "label": "年品牌行銷專案"
+        "label": "年品牌行銷專業"
+      },
+      {
+        "num": "學經歷",
+        "label": "台中科技大學－商業經營系"
       }
     ]
   },
@@ -124,8 +128,7 @@
           "images/eling/class-03.jpg",
           "images/eling/class-01.jpg",
           "images/eling/class-05.jpg",
-          "images/eling/class-02.jpg",
-          "images/eling/class-04.jpg"
+          "images/eling/class-02.jpg"
         ]
       },
       {

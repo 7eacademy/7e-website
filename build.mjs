@@ -164,6 +164,8 @@ const recapsRaw = collection('content/recaps').filter((r) => on(r.show)).map((r)
 }).sort((a, b) => b.date.localeCompare(a.date));
 const recaps = recapsRaw.map((r) => ({ ...r, teachers_list: r.teachers_list.map((t) => ({ ...t, photo: t.photo && exists(t.photo) ? thumbOf(t.photo, 240) : t.photo })), poster: r.poster && exists(r.poster) ? thumbOf(r.poster, 1280) : r.poster, eling_list: list(r.eling_photos).map((p) => rel(typeof p === 'object' && p ? p.image || p.src || '' : p)).filter((p) => p && exists(p)).slice(0, 10).map((p, i) => ({ thumb: thumbOf(p, i === 0 ? 1280 : 480), big: thumbOf(p, 1280) })), photos: r.photos.map((p, i) => ({ thumb: thumbOf(p, i === 0 ? 1280 : 480), big: thumbOf(p, 1280), src: p })), count: r.photos.length, wide_last: r.photos.length % 4 === 0 }));
 
+// 小鈴老師顧問頁：各場課程回顧勾選的照片（每場第一張標題說明，最前面一張放大）
+const eling_gallery = recaps.flatMap((r) => r.eling_list.map((x, i) => ({ ...x, caption: i === 0 ? r.title : '' }))).map((x, i) => ({ ...x, is_big: i === 0 }));
 // 各頁面的固定文字與圖片（後台「頁面內容」）：content/pages/*.json
 const pagesData = {};
 if (exists('content/pages')) for (const f of fs.readdirSync(path.join(ROOT, 'content/pages')).filter((x) => x.endsWith('.json'))) pagesData[f.replace(/\.json$/, '')] = json('content/pages/' + f, {});
@@ -189,7 +191,7 @@ const PAGE_DATA = { index: 'home', 'consultant-eling': 'eling', 'consultant-vess
 
 const base = {
   common: pagesData.common || {},
-  settings, consultants, courses, plans, partners, faq, recaps, recaps_home: recaps.slice(0, 3),
+  settings, consultants, courses, plans, partners, faq, recaps, recaps_home: recaps.slice(0, 3), eling_gallery,
   articles_home: articles.slice(0, 3), articles_featured: featured ? [featured] : [], articles_rest: articles.filter((a) => a !== featured),
   news_home: news.slice(0, 4), news_all: news,
   year: new Date().getFullYear(),

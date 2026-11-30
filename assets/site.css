@@ -689,3 +689,4 @@ select.in{appearance:none;-webkit-appearance:none;cursor:pointer;background:#fff
 .thumbs.rc-gal{grid-template-columns:repeat(2,1fr)}
 @media (min-width:640px){.thumbs.rc-gal{grid-template-columns:repeat(4,1fr)}.rc-gal.wide-last a:last-child{grid-column:span 2;aspect-ratio:auto}}
 .rc-gal.wide-last a:last-child{grid-column:span 2;aspect-ratio:2/1}
+.rc-t img{border-radius:14px}
