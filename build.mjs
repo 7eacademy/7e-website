@@ -191,7 +191,7 @@ const PAGE_DATA = { index: 'home', 'consultant-eling': 'eling', 'consultant-vess
 
 const base = {
   common: pagesData.common || {},
-  settings, consultants, courses, plans, partners, faq, recaps, recaps_home: recaps.slice(0, 3), eling_gallery,
+  settings, consultants, courses, plans, partners, faq, recaps, recaps_home: recaps, eling_gallery,
   articles_home: articles.slice(0, 3), articles_featured: featured ? [featured] : [], articles_rest: articles.filter((a) => a !== featured),
   news_home: news.slice(0, 4), news_all: news,
   year: new Date().getFullYear(),
