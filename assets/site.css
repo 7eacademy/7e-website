@@ -674,3 +674,18 @@ select.in{appearance:none;-webkit-appearance:none;cursor:pointer;background:#fff
 .fab-fb{background:#1877F2}
 .fab-fb svg{width:26px;height:26px}
 @media (max-width:640px){.fab-fb svg{width:23px;height:23px}}
+
+/* 課程回顧：主講老師介紹＋照片牆（第一張放大） */
+.recap .rc-by{margin:-4px 0 0;font-size:15px;color:var(--ink);font-weight:500}
+.rc-teachers{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:720px){.rc-teachers{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+.rc-t{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--ivory)}
+.rc-t img{flex:none;width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 8px rgba(20,26,36,.12)}
+.rc-t b{display:block;font-family:var(--serif);font-size:17px}
+.rc-t span{display:block;font-size:13px;color:var(--dgold);margin-top:2px}
+.rc-t p{margin:6px 0 0;font-size:14px;line-height:1.7;color:var(--ink2)}
+.rc-gal a:first-child{grid-column:span 2;grid-row:span 2}
+@media (min-width:640px){.rc-gal a:first-child{aspect-ratio:auto}}
+.thumbs.rc-gal{grid-template-columns:repeat(2,1fr)}
+@media (min-width:640px){.thumbs.rc-gal{grid-template-columns:repeat(4,1fr)}.rc-gal.wide-last a:last-child{grid-column:span 2;aspect-ratio:auto}}
+.rc-gal.wide-last a:last-child{grid-column:span 2;aspect-ratio:2/1}

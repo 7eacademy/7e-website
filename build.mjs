@@ -160,9 +160,9 @@ function buildForm(key) {
 // 課程回顧：照片在建置時自動壓縮成縮圖（480px）與看大圖用（1280px），原圖不放上網站
 const recapsRaw = collection('content/recaps').filter((r) => on(r.show)).map((r) => {
   const date = toDate(r.date);
-  return { ...r, date, date_dot: date.replace(/-/g, '.'), html: marked.parse(r.body || ''), photos: list(r.photos).slice(0, 10).map((p) => (typeof p === 'object' && p ? rel(p.image || p.src || '') : rel(p))).filter(Boolean) };
+  return { ...r, date, date_dot: String(r.date_text || '').trim() || date.replace(/-/g, '.'), teachers_list: list(r.teachers).filter((t) => t && t.name).map((t) => ({ ...t, photo: rel(t.photo || '') })), poster: rel(r.poster || ''), html: marked.parse(r.body || ''), photos: list(r.photos).slice(0, 20).map((p) => (typeof p === 'object' && p ? rel(p.image || p.src || '') : rel(p))).filter(Boolean) };
 }).sort((a, b) => b.date.localeCompare(a.date));
-const recaps = recapsRaw.map((r) => ({ ...r, photos: r.photos.map((p) => ({ thumb: thumbOf(p, 480), big: thumbOf(p, 1280), src: p })), count: r.photos.length }));
+const recaps = recapsRaw.map((r) => ({ ...r, teachers_list: r.teachers_list.map((t) => ({ ...t, photo: t.photo && exists(t.photo) ? thumbOf(t.photo, 240) : t.photo })), poster: r.poster && exists(r.poster) ? thumbOf(r.poster, 1280) : r.poster, eling_list: list(r.eling_photos).map((p) => rel(typeof p === 'object' && p ? p.image || p.src || '' : p)).filter((p) => p && exists(p)).slice(0, 10).map((p, i) => ({ thumb: thumbOf(p, i === 0 ? 1280 : 480), big: thumbOf(p, 1280) })), photos: r.photos.map((p, i) => ({ thumb: thumbOf(p, i === 0 ? 1280 : 480), big: thumbOf(p, 1280), src: p })), count: r.photos.length, wide_last: r.photos.length % 4 === 0 }));
 
 // 各頁面的固定文字與圖片（後台「頁面內容」）：content/pages/*.json
 const pagesData = {};

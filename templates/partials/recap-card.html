@@ -1,6 +1,8 @@
 <article class="card recap">
- <div class="meta"><span>{{date_dot}}</span>{{#place}}<span>{{place}}</span>{{/place}}{{#teacher}}<span>講師：{{teacher}}</span>{{/teacher}}</div>
+ <div class="meta"><span>{{date_dot}}</span>{{#place}}<span>{{place}}</span>{{/place}}{{#subtitle}}<span>{{subtitle}}</span>{{/subtitle}}</div>
  <h3>{{title}}</h3>
+ {{#teacher}}<p class="rc-by">主講：{{teacher}}</p>{{/teacher}}
  <div class="prose">{{{html}}}</div>
- <div class="thumbs c4">{{#photos}}<a href="{{big}}" data-lb="recap-{{date}}-{{title}}"><img src="{{thumb}}" alt="{{title}}" loading="lazy" decoding="async"></a>{{/photos}}</div>
+ {{#teachers_list}}{{#_first}}<div class="rc-teachers">{{/_first}}<div class="rc-t">{{#photo}}<img src="{{photo}}" alt="{{name}}" loading="lazy">{{/photo}}<div><b>{{name}}</b><span>{{role}}</span><p>{{text}}</p></div></div>{{#_last}}</div>{{/_last}}{{/teachers_list}}
+ <div class="thumbs c4 rc-gal {{#wide_last}}wide-last{{/wide_last}}">{{#poster}}<a href="{{poster}}" data-lb="recap-{{date}}-{{title}}"><img src="{{poster}}" alt="{{title}} 文宣" loading="lazy"></a>{{/poster}}{{#photos}}<a href="{{big}}" data-lb="recap-{{date}}-{{title}}"><img src="{{thumb}}" alt="{{title}}" loading="lazy" decoding="async"></a>{{/photos}}</div>
 </article>

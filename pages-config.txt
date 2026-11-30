@@ -2933,14 +2933,46 @@ content:
       label: 地點（可留空）
       type: string
     - name: teacher
-      label: 講師（可留空）
+      label: 主講老師（一行顯示，可留空）
       type: string
-    - name: photos
-      label: 照片（最多 10 張；直接上傳手機照片即可，網站會自動壓縮成縮圖）
+    - name: subtitle
+      label: 副標（例如：商業版正式公開課，可留空）
+      type: string
+    - name: date_text
+      label: 顯示日期（可留空；只知道年份時填 2023 這樣）
+      type: string
+    - name: teachers
+      label: 主講老師介紹（可新增多位）
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: 姓名
+        type: string
+      - name: role
+        label: 頭銜
+        type: string
+      - name: text
+        label: 介紹
+        type: text
+      - name: photo
+        label: 大頭照（可留空）
+        type: image
+    - name: poster
+      label: 活動文宣（可留空，會放在照片第一張）
+      type: image
+    - name: eling_photos
+      label: 小鈴老師顧問頁要顯示的照片（最多 10 張，第一張會放大，可留空）
       type: image
       options:
         multiple:
           max: 10
+    - name: photos
+      label: 照片（最多 20 張；第一張會放大；直接上傳手機照片即可，網站會自動壓縮成縮圖）
+      type: image
+      options:
+        multiple:
+          max: 20
     - name: show
       label: 顯示
       type: boolean
