@@ -671,3 +671,6 @@ select.in{appearance:none;-webkit-appearance:none;cursor:pointer;background:#fff
 .fab-ig svg{width:26px;height:26px;stroke-width:2}
 @media (max-width:640px){.fab{gap:10px}.fab a{width:48px;height:48px}.fab-line .ico-line{width:30px;height:30px}.fab-ig svg{width:23px;height:23px}}
 @media print{.fab{display:none}}
+.fab-fb{background:#1877F2}
+.fab-fb svg{width:26px;height:26px}
+@media (max-width:640px){.fab-fb svg{width:23px;height:23px}}
